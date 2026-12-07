@@ -14,7 +14,7 @@ const sections = [Hero, AboutOmnyx, Challenges, WhyChoose, Categories, WhoWeServ
 
 export default function Home() {
   return (
-    <main className="flex flex-col bg-white">
+    <main className="bg-white">
       {sections.map(Section => <Section key={Section.name} />)}
     </main>
   );
