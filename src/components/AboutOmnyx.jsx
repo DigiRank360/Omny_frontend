@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Zap,
@@ -17,11 +17,12 @@ import {
   Building2,
   Laptop,
   ShieldCheck,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
 const reduceMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* Counts up from 0 to `to` once on mount */
 function useCountUp(to, duration = 1400, delay = 600) {
@@ -54,27 +55,34 @@ function useCountUp(to, duration = 1400, delay = 600) {
 /* Icons that orbit the laptop (each one is a part we inspect) */
 const ORBIT_R = 164; // px
 const orbitIcons = [
-  { icon: Cpu, label: 'Processor' },
-  { icon: Battery, label: 'Battery' },
-  { icon: HardDrive, label: 'Storage' },
-  { icon: Monitor, label: 'Display' },
-  { icon: Keyboard, label: 'Keyboard' },
-  { icon: Wifi, label: 'Connectivity' },
+  { icon: Cpu, label: "Processor" },
+  { icon: Battery, label: "Battery" },
+  { icon: HardDrive, label: "Storage" },
+  { icon: Monitor, label: "Display" },
+  { icon: Keyboard, label: "Keyboard" },
+  { icon: Wifi, label: "Connectivity" },
 ];
 
 /* Rows shown on the laptop screen while it "inspects" */
-const checks = ['Battery health', 'Display', 'Keyboard', 'Storage', 'Ports', 'Wi-Fi'];
-const grades = ['A+', 'A', 'B', 'C'];
+const checks = [
+  "Battery health",
+  "Display",
+  "Keyboard",
+  "Storage",
+  "Ports",
+  "Wi-Fi",
+];
+const grades = ["A+", "A", "B", "C"];
 
 export default function AboutOmnyx() {
   const highlights = [
-    { icon: Zap, label: 'Quality Inspection' },
-    { icon: Target, label: 'Transparent Grading' },
-    { icon: Handshake, label: 'Dealer Support' },
+    { icon: Zap, label: "Quality Inspection" },
+    { icon: Target, label: "Transparent Grading" },
+    { icon: Handshake, label: "Dealer Support" },
   ];
 
   const points = useCountUp(32);
-  const days = useCountUp(45, 1400, 900);
+  const days = useCountUp(30, 1400, 900);
 
   /* step drives the inspection checklist on the laptop screen; gradeIdx cycles the grade chips */
   const [step, setStep] = useState(reduceMotion() ? checks.length + 2 : 0);
@@ -82,8 +90,14 @@ export default function AboutOmnyx() {
 
   useEffect(() => {
     if (reduceMotion()) return;
-    const a = setInterval(() => setStep((s) => (s >= checks.length + 3 ? 0 : s + 1)), 650);
-    const b = setInterval(() => setGradeIdx((g) => (g + 1) % grades.length), 1800);
+    const a = setInterval(
+      () => setStep((s) => (s >= checks.length + 3 ? 0 : s + 1)),
+      650,
+    );
+    const b = setInterval(
+      () => setGradeIdx((g) => (g + 1) % grades.length),
+      1800,
+    );
     return () => {
       clearInterval(a);
       clearInterval(b);
@@ -150,7 +164,10 @@ export default function AboutOmnyx() {
       {/* Background decoration */}
       <div className="ox-dots absolute inset-0" />
       <div className="ox-blob absolute top-0 right-0 -mr-32 -mt-32 h-96 w-96 rounded-full bg-brand-50 opacity-40 blur-3xl" />
-      <div className="ox-blob absolute bottom-0 left-0 -ml-32 -mb-32 h-96 w-96 rounded-full bg-blue-50 opacity-40 blur-3xl" style={{ animationDelay: '-7s' }} />
+      <div
+        className="ox-blob absolute bottom-0 left-0 -ml-32 -mb-32 h-96 w-96 rounded-full bg-blue-50 opacity-40 blur-3xl"
+        style={{ animationDelay: "-7s" }}
+      />
 
       <div className="relative mx-auto w-full max-w-6xl px-4">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10">
@@ -159,7 +176,7 @@ export default function AboutOmnyx() {
             {/* Premium tag: gradient border, glass-white inner, icon medallion, shine sweep, live dot */}
             <div
               className="ox-rise mb-3 inline-block rounded-full bg-gradient-to-r from-brand to-brand-dark p-px shadow shadow-brand/20"
-              style={{ animationDelay: '0s' }}
+              style={{ animationDelay: "0s" }}
             >
               <div className="relative flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-white to-brand-50 py-0.5 pl-0.5 pr-2.5">
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4">
@@ -179,7 +196,6 @@ export default function AboutOmnyx() {
             </div>
 
             <div className="flex items-center gap-3">
-              
               <h2 className="ox-arrive bg-gradient-to-r from-navy-950 via-navy-950 to-brand bg-clip-text text-5xl font-extrabold leading-none tracking-tight text-transparent sm:text-6xl">
                 OMNYX GLOBAL
               </h2>
@@ -189,7 +205,7 @@ export default function AboutOmnyx() {
 
             <h3
               className="ox-rise mb-3 flex items-center gap-2.5 text-xl font-semibold leading-snug text-brand sm:text-2xl"
-              style={{ animationDelay: '.3s' }}
+              style={{ animationDelay: ".3s" }}
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand">
                 <ShieldCheck className="h-5 w-5" />
@@ -198,20 +214,51 @@ export default function AboutOmnyx() {
             </h3>
 
             <div className="mb-5 space-y-2">
-              <p className="ox-rise text-sm font-medium leading-snug text-slate-700" style={{ animationDelay: '.4s' }}>
-                At <span className="font-semibold text-navy-950">OMNYX IT Global Pvt. Ltd.</span>, we understand that a successful laptop business depends on consistent product quality, reliable sourcing and competitive pricing.
+              <p
+                className="ox-rise text-sm font-medium leading-snug text-slate-700"
+                style={{ animationDelay: ".4s" }}
+              >
+                At{" "}
+                <span className="font-semibold text-navy-950">
+                  OMNYX IT Global Pvt. Ltd.
+                </span>
+                , we understand that a successful laptop business depends on
+                consistent product quality, reliable sourcing and competitive
+                pricing.
               </p>
 
-              <p className="ox-rise text-[13px] leading-snug text-slate-700" style={{ animationDelay: '.5s' }}>
-                As a <span className="font-semibold text-brand">refurbished laptop wholesale supplier in India</span>, we focus on helping dealers and resellers source laptops that meet their business requirements.
+              <p
+                className="ox-rise text-[13px] leading-snug text-slate-700"
+                style={{ animationDelay: ".5s" }}
+              >
+                As a{" "}
+                <span className="font-semibold text-brand">
+                  refurbished laptop wholesale supplier in India
+                </span>
+                , we focus on helping dealers and resellers source laptops that
+                meet their business requirements.
               </p>
 
-              <p className="ox-rise text-[13px] leading-snug text-slate-700" style={{ animationDelay: '.6s' }}>
-                Our approach combines <span className="font-semibold text-navy-950">structured quality inspection, transparent product grading, wholesale inventory and professional after-sales support.</span>
+              <p
+                className="ox-rise text-[13px] leading-snug text-slate-700"
+                style={{ animationDelay: ".6s" }}
+              >
+                Our approach combines{" "}
+                <span className="font-semibold text-navy-950">
+                  structured quality inspection, transparent product grading,
+                  wholesale inventory and professional after-sales support.
+                </span>
               </p>
 
-              <p className="ox-rise text-[13px] leading-snug text-slate-700" style={{ animationDelay: '.7s' }}>
-                Whether you operate a laptop retail store, manage an IT resale business or purchase laptops in bulk, <span className="font-semibold text-brand">OMNYX Global helps simplify your sourcing process.</span>
+              <p
+                className="ox-rise text-[13px] leading-snug text-slate-700"
+                style={{ animationDelay: ".7s" }}
+              >
+                Whether you operate a laptop retail store, manage an IT resale
+                business or purchase laptops in bulk,{" "}
+                <span className="font-semibold text-brand">
+                  OMNYX Global helps simplify your sourcing process.
+                </span>
               </p>
             </div>
 
@@ -227,15 +274,20 @@ export default function AboutOmnyx() {
                   <span className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-brand group-hover:to-brand-dark group-hover:text-white">
                     <item.icon className="h-5 w-5" />
                   </span>
-                  <p className="text-xs font-semibold leading-tight text-slate-600">{item.label}</p>
+                  <p className="text-xs font-semibold leading-tight text-slate-600">
+                    {item.label}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="ox-rise" style={{ animationDelay: '1.15s' }}>
+            <div className="ox-rise" style={{ animationDelay: "1.15s" }}>
               <Link to="/about-us" className="btn-primary group inline-flex">
-                Learn More About OMNYX{' '}
-                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                Learn More About OMNYX{" "}
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
               </Link>
             </div>
           </div>
@@ -245,7 +297,10 @@ export default function AboutOmnyx() {
             <div className="ox-stage absolute left-1/2 top-0 h-[26rem] w-[30rem] origin-top -translate-x-1/2 scale-[.65] sm:scale-90 lg:scale-100">
               {/* expanding pulse rings from the center */}
               <div className="ox-wave absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand/30" />
-              <div className="ox-wave absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand/30" style={{ animationDelay: '-1.8s' }} />
+              <div
+                className="ox-wave absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand/30"
+                style={{ animationDelay: "-1.8s" }}
+              />
 
               {/* static orbit track */}
               <div
@@ -266,7 +321,9 @@ export default function AboutOmnyx() {
                     <div
                       key={label}
                       className="absolute -ml-[22px] -mt-[22px]"
-                      style={{ transform: `rotate(${angle}deg) translateY(-${ORBIT_R}px) rotate(${-angle}deg)` }}
+                      style={{
+                        transform: `rotate(${angle}deg) translateY(-${ORBIT_R}px) rotate(${-angle}deg)`,
+                      }}
                     >
                       <div
                         title={label}
@@ -280,14 +337,19 @@ export default function AboutOmnyx() {
               </div>
 
               {/* centre: laptop with live inspection */}
-              <div className="ox-card absolute left-1/2 top-1/2 z-10 w-52 -translate-x-1/2 -translate-y-[55%]" style={{ animationDelay: '.4s' }}>
+              <div
+                className="ox-card absolute left-1/2 top-1/2 z-10 w-52 -translate-x-1/2 -translate-y-[55%]"
+                style={{ animationDelay: ".4s" }}
+              >
                 <div className="relative overflow-hidden rounded-xl border-[5px] border-navy-950 bg-navy-950 shadow-2xl">
                   {/* title bar */}
                   <div className="flex items-center gap-1 px-2.5 pt-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                     <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
                     <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                    <span className="ml-auto text-[8px] font-bold uppercase tracking-widest text-brand">32-point check</span>
+                    <span className="ml-auto text-[8px] font-bold uppercase tracking-widest text-brand">
+                      32-point check
+                    </span>
                   </div>
 
                   {/* checklist */}
@@ -295,19 +357,31 @@ export default function AboutOmnyx() {
                     {checks.map((c, i) => {
                       const done = step > i;
                       return (
-                        <div key={c} className={`flex items-center gap-2 transition-opacity duration-300 ${done ? 'opacity-100' : 'opacity-40'}`}>
+                        <div
+                          key={c}
+                          className={`flex items-center gap-2 transition-opacity duration-300 ${done ? "opacity-100" : "opacity-40"}`}
+                        >
                           <span
                             className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                              done ? 'scale-100 bg-brand' : 'scale-90 bg-white/15'
+                              done
+                                ? "scale-100 bg-brand"
+                                : "scale-90 bg-white/15"
                             }`}
                           >
-                            {done && <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />}
+                            {done && (
+                              <Check
+                                className="h-2.5 w-2.5 text-white"
+                                strokeWidth={3}
+                              />
+                            )}
                           </span>
-                          <span className="w-14 shrink-0 text-[9px] font-medium text-slate-300">{c}</span>
+                          <span className="w-14 shrink-0 text-[9px] font-medium text-slate-300">
+                            {c}
+                          </span>
                           <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
                             <span
                               className="block h-full rounded-full bg-gradient-to-r from-brand to-brand-dark transition-all duration-500"
-                              style={{ width: done ? '100%' : '0%' }}
+                              style={{ width: done ? "100%" : "0%" }}
                             />
                           </span>
                         </div>
@@ -316,11 +390,15 @@ export default function AboutOmnyx() {
                   </div>
 
                   {/* result bar */}
-                  <div className={`mx-2.5 mb-2.5 flex items-center justify-center gap-1.5 rounded-md py-1 text-[9px] font-bold uppercase tracking-wider transition-all duration-500 ${
-                    passed ? 'bg-gradient-to-r from-brand to-brand-dark text-white' : 'bg-white/10 text-slate-400'
-                  }`}>
+                  <div
+                    className={`mx-2.5 mb-2.5 flex items-center justify-center gap-1.5 rounded-md py-1 text-[9px] font-bold uppercase tracking-wider transition-all duration-500 ${
+                      passed
+                        ? "bg-gradient-to-r from-brand to-brand-dark text-white"
+                        : "bg-white/10 text-slate-400"
+                    }`}
+                  >
                     <BadgeCheck className="h-3 w-3" />
-                    {passed ? 'Passed · Graded' : 'Inspecting…'}
+                    {passed ? "Passed · Graded" : "Inspecting…"}
                   </div>
 
                   {/* scanning beam */}
@@ -331,48 +409,73 @@ export default function AboutOmnyx() {
               </div>
 
               {/* floating stat: 32-point */}
-              <div className="ox-card absolute right-0 top-2 z-20" style={{ animationDelay: '.7s' }}>
+              <div
+                className="ox-card absolute right-0 top-2 z-20"
+                style={{ animationDelay: ".7s" }}
+              >
                 <div className="ox-float flex items-center gap-2.5 rounded-xl border-2 border-brand-50 bg-white p-3 shadow-lg">
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-brand-dark text-white">
                     <ScanLine className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="text-xl font-extrabold leading-none text-brand">{points}-Point</div>
-                    <p className="mt-1 text-[11px] font-semibold text-slate-600">Quality Inspection Process</p>
+                    <div className="text-xl font-extrabold leading-none text-brand">
+                      {points}-Point
+                    </div>
+                    <p className="mt-1 text-[11px] font-semibold text-slate-600">
+                      Quality Inspection Process
+                    </p>
                   </div>
                 </div>
               </div>
 
               {/* floating stat: grading chips */}
-              <div className="ox-card absolute bottom-6 left-0 z-20" style={{ animationDelay: '.95s' }}>
-                <div className="ox-float rounded-xl border-2 border-brand bg-gradient-to-br from-brand-50 to-blue-50 p-3 shadow-lg" style={{ animationDelay: '-1.7s' }}>
+              <div
+                className="ox-card absolute bottom-6 left-0 z-20"
+                style={{ animationDelay: ".95s" }}
+              >
+                <div
+                  className="ox-float rounded-xl border-2 border-brand bg-gradient-to-br from-brand-50 to-blue-50 p-3 shadow-lg"
+                  style={{ animationDelay: "-1.7s" }}
+                >
                   <div className="flex items-center gap-1.5">
                     {grades.map((g, i) => (
                       <span
                         key={g}
                         className={`flex h-7 min-w-[1.75rem] items-center justify-center rounded-md px-1.5 text-xs font-extrabold transition-all duration-500 ${
                           i === gradeIdx
-                            ? 'scale-110 bg-gradient-to-br from-brand to-brand-dark text-white shadow-md'
-                            : 'bg-white text-slate-500'
+                            ? "scale-110 bg-gradient-to-br from-brand to-brand-dark text-white shadow-md"
+                            : "bg-white text-slate-500"
                         }`}
                       >
                         {g}
                       </span>
                     ))}
                   </div>
-                  <p className="mt-2 text-[11px] font-semibold text-slate-700">Transparent Laptop Grading</p>
+                  <p className="mt-2 text-[11px] font-semibold text-slate-700">
+                    Transparent Laptop Grading
+                  </p>
                 </div>
               </div>
 
               {/* floating stat: warranty */}
-              <div className="ox-card absolute bottom-0 right-2 z-20" style={{ animationDelay: '1.2s' }}>
-                <div className="ox-float flex items-center gap-2.5 rounded-xl border-2 border-blue-100 bg-white p-3 shadow-lg" style={{ animationDelay: '-3.2s' }}>
+              <div
+                className="ox-card absolute bottom-0 right-2 z-20"
+                style={{ animationDelay: "1.2s" }}
+              >
+                <div
+                  className="ox-float flex items-center gap-2.5 rounded-xl border-2 border-blue-100 bg-white p-3 shadow-lg"
+                  style={{ animationDelay: "-3.2s" }}
+                >
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                     <CalendarCheck className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="text-xl font-extrabold leading-none text-blue-600">{days} Days</div>
-                    <p className="mt-1 text-[11px] font-semibold text-slate-600">Dealer Warranty Coverage</p>
+                    <div className="text-xl font-extrabold leading-none text-blue-600">
+                      {days} Days
+                    </div>
+                    <p className="mt-1 text-[11px] font-semibold text-slate-600">
+                      Dealer Warranty Coverage
+                    </p>
                   </div>
                 </div>
               </div>
